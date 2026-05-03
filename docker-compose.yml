@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  webapp:
+    image: steshapahunova/lab3app:latest
+    build: .
+    ports:
+      - "8016:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+    restart: unless-stopped
+    volumes:
+      - sqlite_:/app
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/api/users", "||", "exit", "1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  sqlite_:
